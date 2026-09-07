@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="heapsort.HistoryWindow"
+        Title="История сортировок"
+        Width="960" Height="540"
+        WindowStartupLocation="CenterOwner"
+        RequestedThemeVariant="Light">
+    <Grid Margin="12" RowDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*,Auto">
+            <RadioButton x:Name="AllRadio" Content="Все записи" GroupName="filter"
+                         IsChecked="True" Click="Filter_Changed"/>
+            <RadioButton x:Name="MyRadio" Grid.Column="1" Content="Только мои"
+                         GroupName="filter" Margin="24,0,0,0" Click="Filter_Changed"/>
+            <TextBlock x:Name="SummaryText" Grid.Column="2" VerticalAlignment="Center"
+                       FontSize="12" Foreground="#555" Margin="24,0,0,0"/>
+            <Button x:Name="RefreshBtn" Grid.Column="3" Content="Обновить"
+                    Click="Refresh_Click"/>
+        </Grid>
+
+        <Border Grid.Row="1" Margin="0,10,0,10" Background="White"
+                BorderBrush="#D5D5D5" BorderThickness="1" CornerRadius="4">
+            <ScrollViewer>
+                <StackPanel>
+                    <Grid x:Name="HeaderRow"/>
+                    <StackPanel x:Name="RowsPanel"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Button Grid.Row="2" Content="Закрыть" HorizontalAlignment="Right" MinWidth="110"
+                Click="Close_Click"/>
+    </Grid>
+</Window>
