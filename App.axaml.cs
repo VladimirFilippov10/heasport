@@ -19,7 +19,7 @@ public partial class App : Application
         {
             _desktop = desktop;
 
-            // При запуске программы открывается окно входа.
+            // При запуске программы открывается окно входа
             var login = new LoginWindow();
             login.LoggedIn += username =>
             {
