@@ -23,7 +23,7 @@ public partial class App : Application
             var login = new LoginWindow();
             login.LoggedIn += username =>
             {
-                // Смена окна: сначала показать главное, затем закрыть окно 
+                // Смена окна: сначала показа, затем закрыть окно 
                 if (_desktop is not null)
                     WindowNavigator.Switch(_desktop, new MainWindow(username));
             };
