@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -53,10 +54,11 @@ public partial class MainWindow : Window
         MinBox.TextChanged += (_, _) => UpdateGenButton();
         MaxBox.TextChanged += (_, _) => UpdateGenButton();
         SizeBox.ValueChanged += (_, _) => OnSizeChanged();
-
+        
+       // userRole.Text = user.Role.ToString();
         _timer.Tick += OnTick;
         Closed += (_, _) => _closed = true;
-
+        var users = UserRepository.LoadAll();
         // Стартовый массив по умолчанию, чтобы сразу можно было запустить анимацию.
         SetArray(MakeRandomArray(10, force: true));
         UpdateGenButton();
@@ -109,7 +111,7 @@ public partial class MainWindow : Window
         var rnd = new Random();
         var arr = new double[n];
         for (int i = 0; i < n; i++)
-            arr[i] = Math.Round(min + rnd.NextDouble() * (max - min), 2);
+            arr[i] = Math.Round(min + rnd.NextDouble() * (max - min), 2); // добавить выбор количество цифр после запятой
         return arr;
     }
 
@@ -187,7 +189,7 @@ public partial class MainWindow : Window
             }
         };
 
-        // По умолчанию открываем папку с примерами файлов для загрузки.
+        // папка с примерами по умолчанию
         try
         {
             if (Directory.Exists(SavePaths.ExamplesDir))
@@ -195,7 +197,7 @@ public partial class MainWindow : Window
         }
         catch
         {
-            // Папку примеров открыть не удалось — остаётся папка по умолчанию.
+            // папка по умолчаниюы
         }
 
         var files = await StorageProvider.OpenFilePickerAsync(options);

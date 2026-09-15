@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design.Serialization;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -66,7 +67,8 @@ public static class UserRepository
         {
             Login = trimmed,
             Salt = salt,
-            PasswordHash = Hash(password, salt)
+            PasswordHash = Hash(password, salt),
+            Role = "user"
         });
         SaveAll(users);
         return true;

@@ -2,13 +2,18 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:heapsort"
         x:Class="heapsort.MainWindow"
-        Title="Визуализация пирамидальной сортировки (heapsort)"
+        Title="Визуализация пирамидальной сортировки"
         Width="1020" Height="800" MinWidth="860" MinHeight="660"
         WindowStartupLocation="CenterScreen"
         RequestedThemeVariant="Light">
 
     <Grid Margin="12" RowDefinitions="Auto,*,Auto,Auto,190">
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+           <!--<canvas margin="4">
+                <TextBlock FontSize="14">Права </TextBlock>
+                <TextBlock FontSize="14" x:name="userRole"> </TextBlock>
+            </canvas>
+             --> 
             <TextBlock x:Name="UserLabel" FontSize="14" FontWeight="SemiBold"
                        VerticalAlignment="Center"/>
             <Button x:Name="HistoryBtn" Grid.Column="1" Content="История сортировок"

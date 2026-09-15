@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "kNgImNJbaAw=",
+  "dgSpecHash": "BTx4ko+dgYg=",
   "success": true,
-  "projectFilePath": "/Users/a1111/Documents/testvpf/heapsort/heapsort.csproj",
+  "projectFilePath": "/Users/a1111/Documents/курсач/heapsort/heapsort.csproj",
   "expectedPackageFiles": [
     "/Users/a1111/.nuget/packages/avalonia/12.1.1/avalonia.12.1.1.nupkg.sha512",
     "/Users/a1111/.nuget/packages/avalonia.angle.windows.natives/2.1.27548.20260419/avalonia.angle.windows.natives.2.1.27548.20260419.nupkg.sha512",

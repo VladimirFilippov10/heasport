@@ -9,7 +9,7 @@ build_property.AvaloniaNameGeneratorAttachDevTools = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.1.1
 build_property.AvaloniaPreviewerNetCoreToolPath = /Users/a1111/.nuget/packages/avalonia/12.1.1/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = /Users/a1111/Documents/testvpf/heapsort/App.axaml,/Users/a1111/Documents/testvpf/heapsort/Views/HistoryWindow.axaml,/Users/a1111/Documents/testvpf/heapsort/Views/LoginWindow.axaml,/Users/a1111/Documents/testvpf/heapsort/Views/MainWindow.axaml
+build_property.AvaloniaResourcePaths = /Users/a1111/Documents/курсач/heapsort/App.axaml,/Users/a1111/Documents/курсач/heapsort/Views/HistoryWindow.axaml,/Users/a1111/Documents/курсач/heapsort/Views/LoginWindow.axaml,/Users/a1111/Documents/курсач/heapsort/Views/MainWindow.axaml
 build_property.TargetFramework = net10.0
 build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v10.0
@@ -22,20 +22,20 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = heapsort
-build_property.ProjectDir = /Users/a1111/Documents/testvpf/heapsort/
+build_property.ProjectDir = /Users/a1111/Documents/курсач/heapsort/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[/Users/a1111/Documents/testvpf/heapsort/App.axaml]
+[/Users/a1111/Documents/курсач/heapsort/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[/Users/a1111/Documents/testvpf/heapsort/Views/HistoryWindow.axaml]
+[/Users/a1111/Documents/курсач/heapsort/Views/HistoryWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[/Users/a1111/Documents/testvpf/heapsort/Views/LoginWindow.axaml]
+[/Users/a1111/Documents/курсач/heapsort/Views/LoginWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[/Users/a1111/Documents/testvpf/heapsort/Views/MainWindow.axaml]
+[/Users/a1111/Documents/курсач/heapsort/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

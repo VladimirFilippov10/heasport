@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/a1111/Documents/testvpf/heapsort/heapsort.csproj": {}
+    "/Users/a1111/Documents/курсач/heapsort/heapsort.csproj": {}
   },
   "projects": {
-    "/Users/a1111/Documents/testvpf/heapsort/heapsort.csproj": {
+    "/Users/a1111/Documents/курсач/heapsort/heapsort.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/a1111/Documents/testvpf/heapsort/heapsort.csproj",
+        "projectUniqueName": "/Users/a1111/Documents/курсач/heapsort/heapsort.csproj",
         "projectName": "heapsort",
-        "projectPath": "/Users/a1111/Documents/testvpf/heapsort/heapsort.csproj",
+        "projectPath": "/Users/a1111/Documents/курсач/heapsort/heapsort.csproj",
         "packagesPath": "/Users/a1111/.nuget/packages/",
-        "outputPath": "/Users/a1111/Documents/testvpf/heapsort/obj/",
+        "outputPath": "/Users/a1111/Documents/курсач/heapsort/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/a1111/.nuget/NuGet/NuGet.Config"

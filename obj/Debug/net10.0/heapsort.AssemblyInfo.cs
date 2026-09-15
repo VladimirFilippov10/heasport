@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("heapsort")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+85bdf69352b8542be55a59391524415868a6380f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1540c6bd048202ca1e6948729fb68d75254cfa2")]
 [assembly: System.Reflection.AssemblyProductAttribute("heapsort")]
 [assembly: System.Reflection.AssemblyTitleAttribute("heapsort")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
