@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="heapsort.AdminWindow"
+        Title="Панель администратора"
+        Width="750" Height="480"
+        WindowStartupLocation="CenterOwner"
+        RequestedThemeVariant="Light">
+    <Grid Margin="12" RowDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto">
+            <TextBlock Text="Управление пользователями" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#37474F"/>
+            <Button x:Name="RefreshBtn" Grid.Column="1" Content="Обновить" Margin="0,0,12,0" Click="Refresh_Click"/>
+            <Button x:Name="CloseBtn" Grid.Column="2" Content="Закрыть" Click="Close_Click"/>
+        </Grid>
+
+        <Border Grid.Row="1" Margin="0,10,0,10" Background="White"
+                BorderBrush="#D5D5D5" BorderThickness="1" CornerRadius="4">
+            <ScrollViewer>
+                <StackPanel>
+                    <Grid x:Name="HeaderRow" Margin="0,0,0,4"/>
+                    <StackPanel x:Name="RowsPanel"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        
+        <TextBlock Grid.Row="2" Text="* Изменения сохраняются автоматически" FontSize="11" Foreground="#666" HorizontalAlignment="Right"/>
+    </Grid>
+</Window>

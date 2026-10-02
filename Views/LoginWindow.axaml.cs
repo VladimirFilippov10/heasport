@@ -32,6 +32,14 @@ public sealed partial class LoginWindow : Window
             PassBox.Text = string.Empty;
             return;
         }
+        if (UserRepository.Verify(login, password))
+        {
+            if (UserRepository.IsAdmin(login))
+        {
+        var adminWindow = new AdminWindow();
+        adminWindow.ShowDialog(this);
+        }
+}
 
         LoggedIn?.Invoke(login);
     }

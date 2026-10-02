@@ -5,10 +5,10 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection.Metadata;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 
@@ -37,11 +37,28 @@ public partial class MainWindow : Window
     private readonly HashSet<int> _swap = new();
     private readonly HashSet<int> _sorted = new();
 
-    public MainWindow(string user)
+       public MainWindow(string user)
     {
         InitializeComponent();
         _user = user;
         UserLabel.Text = $"Пользователь: {_user}";
+
+        // --- ЛОГИКА ПРОВЕРКИ РОЛИ И ОТОБРАЖЕНИЯ КНОПКИ ---
+        bool isAdmin = UserRepository.IsAdmin(_user);
+        if (isAdmin)
+        {
+            RoleLabel.Text = "Роль: Администратор";
+            RoleLabel.Foreground = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.Parse("#D32F2F")); // Красный
+            AdminPanelBtn.IsVisible = true; // Используем bool свойство вместо enum Visibility
+        }
+        else
+        {
+            RoleLabel.Text = "Роль: Пользователь";
+            RoleLabel.Foreground = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.Parse("#388E3C")); // Зелёный
+            AdminPanelBtn.IsVisible = false;
+        }
+        // --------------------------------------------------
+
         LogList.ItemsSource = _log;
 
         ManualBox.InvalidInput += (_, _) =>
@@ -55,15 +72,12 @@ public partial class MainWindow : Window
         MaxBox.TextChanged += (_, _) => UpdateGenButton();
         SizeBox.ValueChanged += (_, _) => OnSizeChanged();
         
-       // userRole.Text = user.Role.ToString();
         _timer.Tick += OnTick;
         Closed += (_, _) => _closed = true;
-        var users = UserRepository.LoadAll();
-        // Стартовый массив по умолчанию, чтобы сразу можно было запустить анимацию.
+        
         SetArray(MakeRandomArray(10, force: true));
         UpdateGenButton();
     }
-
     private void ShowInputWarning() =>
         DialogHelper.Show(this, "Защита ввода",
             "Допустимы только цифры, пробел, минус и десятичный разделитель.");
@@ -111,7 +125,7 @@ public partial class MainWindow : Window
         var rnd = new Random();
         var arr = new double[n];
         for (int i = 0; i < n; i++)
-            arr[i] = Math.Round(min + rnd.NextDouble() * (max - min), 2); // добавить выбор количество цифр после запятой
+            arr[i] = Math.Round(min + rnd.NextDouble() * (max - min), 2);
         return arr;
     }
 
@@ -189,7 +203,6 @@ public partial class MainWindow : Window
             }
         };
 
-        // папка с примерами по умолчанию
         try
         {
             if (Directory.Exists(SavePaths.ExamplesDir))
@@ -197,7 +210,7 @@ public partial class MainWindow : Window
         }
         catch
         {
-            // папка по умолчаниюы
+            // Игнорируем ошибки пути по умолчанию
         }
 
         var files = await StorageProvider.OpenFilePickerAsync(options);
@@ -212,7 +225,6 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Проверка: файл существует и не пустой.
         if (!File.Exists(path))
         {
             DialogHelper.Show(this, "Ошибка",
@@ -239,7 +251,6 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Проверка формата: файл должен содержать только числа.
         var tokens = content.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         var numbers = new List<double>(tokens.Length);
         foreach (var token in tokens)
@@ -271,6 +282,13 @@ public partial class MainWindow : Window
     private void History_Click(object? sender, RoutedEventArgs e) =>
         _ = new HistoryWindow(_user).ShowDialog(this);
 
+    // --- НОВЫЙ МЕТОД: Открытие админ-панели ---
+    private void AdminPanel_Click(object? sender, RoutedEventArgs e)
+    {
+        var adminWindow = new AdminWindow();
+        adminWindow.ShowDialog(this); // Корректный способ задать владельца окна в Avalonia
+    }
+
     // ===================== Управление анимацией =====================
 
     private async void Start_Click(object? sender, RoutedEventArgs e)
@@ -289,7 +307,6 @@ public partial class MainWindow : Window
 
         try
         {
-            // Тяжёлые вычисления — в фоновом потоке, интерфейс не замирает.
             var steps = await Task.Run(() => HeapsortAlgorithm.StepsFor(_array));
             if (_closed) return;
 
@@ -328,7 +345,6 @@ public partial class MainWindow : Window
     private double DelayForSpeed()
     {
         int speed = (int)SpeedSlider.Value;
-        // 0 — очень медленно (до секунды паузы на шаг), 100 — максимально быстро.
         return Math.Max(10, 1000 - speed * 10);
     }
 

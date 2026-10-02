@@ -8,16 +8,18 @@
         RequestedThemeVariant="Light">
 
     <Grid Margin="12" RowDefinitions="Auto,*,Auto,Auto,190">
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
-           <!--<canvas margin="4">
-                <TextBlock FontSize="14">Права </TextBlock>
-                <TextBlock FontSize="14" x:name="userRole"> </TextBlock>
-            </canvas>
-             --> 
-            <TextBlock x:Name="UserLabel" FontSize="14" FontWeight="SemiBold"
-                       VerticalAlignment="Center"/>
-            <Button x:Name="HistoryBtn" Grid.Column="1" Content="История сортировок"
-                    Click="History_Click"/>
+        <!-- Обновлённая верхняя панель -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto">
+            <TextBlock x:Name="UserLabel" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            
+            <TextBlock x:Name="RoleLabel" Grid.Column="1" FontSize="13" VerticalAlignment="Center" 
+                       Margin="24,0,0,0" Foreground="#555"/>
+            
+            <Button x:Name="AdminPanelBtn" Grid.Column="2" Content="Панель администратора" 
+                    Margin="24,0,0,0" Click="AdminPanel_Click" IsVisible="False"/>
+            
+            <Button x:Name="HistoryBtn" Grid.Column="3" Content="История сортировок"
+                    Margin="12,0,0,0" Click="History_Click"/>
         </Grid>
 
         <Border Grid.Row="1" Margin="0,8,0,8" Background="White"
@@ -46,7 +48,7 @@
                                              PlaceholderText="числа через пробел"
                                              Margin="8,0"/>
                     </DockPanel>
-<DockPanel>
+                    <DockPanel>
                         <TextBlock Text="Случайно:" VerticalAlignment="Center"/>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="5"
                                     VerticalAlignment="Center">
@@ -59,7 +61,6 @@
                         </StackPanel>
                         <TextBlock Text="Диапазон:" Margin="8,0"/>
                     </DockPanel>
-
                     <DockPanel>
                         <TextBlock Text="Количество (2..30):" VerticalAlignment="Center"/>
                         <NumericUpDown x:Name="SizeBox" DockPanel.Dock="Right" Width="110"
@@ -84,18 +85,12 @@
                         <TextBlock Grid.Column="2" Text="быстро" FontSize="11" Foreground="#777"
                                    HorizontalAlignment="Right"/>
                     </Grid>
-
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Button x:Name="StartBtn" Content="Старт" MinWidth="120"
-                                Click="Start_Click"/>
-                        <Button x:Name="PauseBtn" Content="Пауза" MinWidth="120" IsEnabled="False"
-                                Click="Pause_Click"/>
-                        <Button x:Name="StopBtn" Content="Остановить" MinWidth="120" IsEnabled="False"
-                                Click="Stop_Click"/>
+                        <Button x:Name="StartBtn" Content="Старт" MinWidth="120" Click="Start_Click"/>
+                        <Button x:Name="PauseBtn" Content="Пауза" MinWidth="120" IsEnabled="False" Click="Pause_Click"/>
+                        <Button x:Name="StopBtn" Content="Остановить" MinWidth="120" IsEnabled="False" Click="Stop_Click"/>
                     </StackPanel>
-
-                    <TextBlock x:Name="StatusText" FontSize="12" Foreground="#555"
-                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="StatusText" FontSize="12" Foreground="#555" TextWrapping="Wrap"/>
                 </StackPanel>
             </Border>
         </Grid>
