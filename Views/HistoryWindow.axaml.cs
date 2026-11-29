@@ -4,29 +4,31 @@ using System.Globalization;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 
 namespace heapsort;
 
-/// <summary>
-/// Окно истории сортировок. Показывает «псевдоСУБД» поверх JSON-файла:
-/// выборки и агрегаты выполняются через LINQ (Все / Только мои).
-/// </summary>
 public sealed partial class HistoryWindow : Window
 {
-    private readonly string _user;
+private readonly string _user = string.Empty;
     private List<SortRecord> _records = new();
 
     public HistoryWindow(string user)
     {
         InitializeComponent();
         _user = user;
+
+        // Мгновенное обновление при выборе дат
+        DateFromPicker.SelectedDateChanged += (_, _) => ReloadAndShow();
+        DateToPicker.SelectedDateChanged += (_, _) => ReloadAndShow();
+
         BuildGrid();
         ReloadAndShow();
     }
+
+    public HistoryWindow() : this("Designer") { }
 
     private void BuildGrid()
     {
@@ -46,27 +48,70 @@ public sealed partial class HistoryWindow : Window
         }, true);
     }
 
+    // Основной метод фильтрации
     private void ReloadAndShow()
     {
+        if (DateFromPicker == null || UserSearchBox == null) return;
+
         _records = HistoryRepository.LoadAll();
-        var (total, mine, totalSeconds) = HistoryRepository.GetStats(_user);
-        SummaryText.Text = $"Всего: {total}   Моих: {mine}   Суммарное время: {totalSeconds:0.###} с";
+        
+        // 1. Текстовый поиск по пользователю
+        string userQuery = UserSearchBox.Text?.Trim() ?? string.Empty;
+        bool isUserSearchActive = !string.IsNullOrWhiteSpace(userQuery);
 
-        // LINQ-запросы к «псевдоБД»: фильтрация по пользователю + сортировка по дате.
-        IEnumerable<SortRecord> query = AllRadio.IsChecked == true
-            ? _records.OrderByDescending(r => r.Timestamp)
-            : _records
-                .Where(r => string.Equals(r.User, _user, StringComparison.OrdinalIgnoreCase))
-                .OrderByDescending(r => r.Timestamp);
+        IEnumerable<SortRecord> query = _records;
 
+        if (isUserSearchActive)
+        {
+            query = query.Where(r => r.User != null && r.User.Contains(userQuery, StringComparison.OrdinalIgnoreCase));
+        }
+        else if (MyRadio.IsChecked == true)
+        {
+            query = query.Where(r => string.Equals(r.User, _user, StringComparison.OrdinalIgnoreCase));
+        }
+
+        // 2. Фильтр по дате (от)
+        if (DateFromPicker.SelectedDate.HasValue)
+        {
+            var dateFrom = DateFromPicker.SelectedDate.Value.Date;
+            query = query.Where(r => r.Timestamp.Date >= dateFrom);
+        }
+
+        // 3. Фильтр по дате (до)
+        if (DateToPicker.SelectedDate.HasValue)
+        {
+            var dateTo = DateToPicker.SelectedDate.Value.Date.AddDays(1).AddTicks(-1);
+            query = query.Where(r => r.Timestamp <= dateTo);
+        }
+
+        // 4. Фильтр по времени (от)
+        if (TryParseSeconds(TimeFromBox.Text, out double timeFrom))
+        {
+            query = query.Where(r => (r.DurationMs / 1000.0) >= timeFrom);
+        }
+
+        // 5. Фильтр по времени (до)
+        if (TryParseSeconds(TimeToBox.Text, out double timeTo))
+        {
+            query = query.Where(r => (r.DurationMs / 1000.0) <= timeTo);
+        }
+
+        var items = query.OrderByDescending(r => r.Timestamp).ToList();
+
+        // Подсчет статистики
+        var total = _records.Count;
+        var filteredSeconds = items.Sum(r => r.DurationMs) / 1000.0;
+        
+        SummaryText.Text = $"Всего записей: {total} | Найдено: {items.Count} | Суммарное время: {filteredSeconds:0.###} с";
+
+        // Отрисовка
         RowsPanel.Children.Clear();
-        var items = query.ToList();
 
         if (items.Count == 0)
         {
             RowsPanel.Children.Add(new TextBlock
             {
-                Text = "Записей пока нет. Выполните сортировку в главном окне.",
+                Text = "По заданным фильтрам ничего не найдено.",
                 Margin = new Thickness(10, 14, 0, 0),
                 Foreground = new SolidColorBrush(Color.Parse("#666"))
             });
@@ -94,6 +139,61 @@ public sealed partial class HistoryWindow : Window
         }
     }
 
+    // Парсер времени с поддержкой точки и запятой
+    private bool TryParseSeconds(string? text, out double value)
+    {
+        value = 0;
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        
+        // Заменяем запятую на точку для InvariantCulture
+        string normalized = text.Replace(',', '.');
+        return double.TryParse(normalized, NumberStyles.Any, CultureInfo.InvariantCulture, out value) && value >= 0;
+    }
+
+    // Защита от минуса и мгновенное обновление при вводе времени
+    private void TimeBox_TextChanged(object? sender, TextChangedEventArgs e)
+    {
+        if (sender is TextBox box && !string.IsNullOrEmpty(box.Text) && box.Text.Contains('-'))
+        {
+            box.Text = box.Text.Replace("-", ""); // Удаляем минус, если ввели
+            box.CaretIndex = box.Text.Length;
+        }
+        ReloadAndShow();
+    }
+
+    private void UserSearchBox_TextChanged(object? sender, TextChangedEventArgs e)
+    {
+        if (AllRadio == null) return;
+        
+        bool isSearching = !string.IsNullOrWhiteSpace(UserSearchBox.Text);
+        
+        AllRadio.IsEnabled = !isSearching;
+        MyRadio.IsEnabled = !isSearching;
+
+        ReloadAndShow();
+    }
+
+    private void Filter_Changed(object? sender, RoutedEventArgs e) => ReloadAndShow();
+
+    private void Reset_Click(object? sender, RoutedEventArgs e)
+    {
+        UserSearchBox.Text = string.Empty; 
+        DateFromPicker.SelectedDate = null;
+        DateToPicker.SelectedDate = null;
+        TimeFromBox.Text = string.Empty;
+        TimeToBox.Text = string.Empty;
+
+        AllRadio.IsChecked = true;
+        AllRadio.IsEnabled = true;
+        MyRadio.IsEnabled = true;
+
+        ReloadAndShow();
+    }
+
+    private void Refresh_Click(object? sender, RoutedEventArgs e) => ReloadAndShow();
+
+    private void Close_Click(object? sender, RoutedEventArgs e) => Close();
+
     private static void AddRow(Grid grid, (string Text, bool IsHeader)[] cells, bool isHeader)
     {
         for (int i = 0; i < cells.Length; i++)
@@ -118,14 +218,4 @@ public sealed partial class HistoryWindow : Window
             grid.Background = new SolidColorBrush(Color.Parse("#ECEFF1"));
         }
     }
-
-    private void Filter_Changed(object? sender, RoutedEventArgs e)
-    {
-        if (RowsPanel is null || AllRadio is null) return;
-        ReloadAndShow();
-    }
-
-    private void Refresh_Click(object? sender, RoutedEventArgs e) => ReloadAndShow();
-
-    private void Close_Click(object? sender, RoutedEventArgs e) => Close();
 }

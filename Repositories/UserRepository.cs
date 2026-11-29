@@ -69,6 +69,23 @@ public static class UserRepository
 
     public static List<UserInfo> GetAllUsers() => LoadAll();
 
+public static bool ChangePassword(string login, string newPassword)
+{
+    if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 4)
+        return false;
+
+    var users = LoadAll();
+    var user = users.FirstOrDefault(u =>
+        string.Equals(u.Login, login, StringComparison.OrdinalIgnoreCase));
+
+    if (user == null) return false;
+
+    string salt = CreateSalt();
+    user.Salt = salt;
+    user.PasswordHash = Hash(newPassword, salt);
+    SaveAll(users);
+    return true;
+}
     public static bool UpdateRole(string login, string newRole)
     {
         var users = LoadAll();

@@ -6,9 +6,7 @@ using System.Text.Json;
 
 namespace heapsort;
 
-/// <summary>
-/// «ПсевдоСУБД» истории сортировок на основе JSON-файла.
-/// Вся работа с данными — через LINQ: фильтрация по пользователю,
+/// <summary> фильтрация по пользователю,
 /// сортировка по дате, подсчёт статистики.
 /// </summary>
 public static class HistoryRepository
@@ -38,8 +36,6 @@ public static class HistoryRepository
         Directory.CreateDirectory(Path.GetDirectoryName(DataFile)!);
         File.WriteAllText(DataFile, JsonSerializer.Serialize(all, JsonOptions));
     }
-
-    // ---- LINQ-запросы (условный SQL: SELECT ... WHERE ... ORDER BY) ----
 
     /// <summary>Все записи, новые сверху.</summary>
     public static List<SortRecord> GetAll() =>

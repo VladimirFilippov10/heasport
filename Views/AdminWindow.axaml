@@ -2,17 +2,48 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="heapsort.AdminWindow"
         Title="Панель администратора"
-        Width="750" Height="480"
+        Width="800" Height="520"
         WindowStartupLocation="CenterOwner"
         RequestedThemeVariant="Light">
-    <Grid Margin="12" RowDefinitions="Auto,*,Auto">
+    <Grid Margin="12" RowDefinitions="Auto,Auto,*,Auto">
+        
+        <!-- Верхняя панель управления -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto">
             <TextBlock Text="Управление пользователями" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#37474F"/>
             <Button x:Name="RefreshBtn" Grid.Column="1" Content="Обновить" Margin="0,0,12,0" Click="Refresh_Click"/>
             <Button x:Name="CloseBtn" Grid.Column="2" Content="Закрыть" Click="Close_Click"/>
         </Grid>
 
-        <Border Grid.Row="1" Margin="0,10,0,10" Background="White"
+        <!-- Панель фильтров -->
+        <Border Grid.Row="1" Margin="0,10,0,10" Background="#F5F5F5" 
+                BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="10,8">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                
+                <!-- Фильтр по роли -->
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="Роль:" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="RoleFilterBox" Width="230" SelectedIndex="0" SelectionChanged="Filter_Changed">
+                        <ComboBoxItem Content="Все пользователи"/>
+                        <ComboBoxItem Content="Только администраторы"/>
+                        <ComboBoxItem Content="Только пользователи"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Поиск по логину -->
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="Поиск по логину:" VerticalAlignment="Center"/>
+                    <TextBox x:Name="LoginSearchBox" Width="160" PlaceholderText="Введите логин" 
+                             VerticalContentAlignment="Center" TextChanged="LoginSearchBox_TextChanged"/>
+                </StackPanel>
+
+                <!-- Кнопка сброса -->
+                <Button x:Name="ResetBtn" Content="Сбросить" Click="Reset_Click" />
+                
+            </StackPanel>
+        </Border>
+
+        <!-- Таблица с пользователями -->
+        <Border Grid.Row="2" Background="White"
                 BorderBrush="#D5D5D5" BorderThickness="1" CornerRadius="4">
             <ScrollViewer>
                 <StackPanel>
@@ -22,6 +53,6 @@
             </ScrollViewer>
         </Border>
         
-        <TextBlock Grid.Row="2" Text="* Изменения сохраняются автоматически" FontSize="11" Foreground="#666" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Row="3" Text="* Изменения сохраняются автоматически" FontSize="11" Foreground="#666" HorizontalAlignment="Right" Margin="0,8,0,0"/>
     </Grid>
 </Window>

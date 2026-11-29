@@ -7,76 +7,89 @@
         WindowStartupLocation="CenterScreen"
         RequestedThemeVariant="Light">
 
+    <Window.Styles>
+        <Style Selector="local|NumberTextBox">
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#B0BEC5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Styles>
+
     <Grid Margin="12" RowDefinitions="Auto,*,Auto,Auto,190">
-        <!-- Обновлённая верхняя панель -->
+        
+        <!-- Верхняя панель -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto">
             <TextBlock x:Name="UserLabel" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
-            
             <TextBlock x:Name="RoleLabel" Grid.Column="1" FontSize="13" VerticalAlignment="Center" 
                        Margin="24,0,0,0" Foreground="#555"/>
-            
             <Button x:Name="AdminPanelBtn" Grid.Column="2" Content="Панель администратора" 
                     Margin="24,0,0,0" Click="AdminPanel_Click" IsVisible="False"/>
-            
             <Button x:Name="HistoryBtn" Grid.Column="3" Content="История сортировок"
                     Margin="12,0,0,0" Click="History_Click"/>
         </Grid>
 
+        <!-- Визуализация -->
         <Border Grid.Row="1" Margin="0,8,0,8" Background="White"
                 BorderBrush="#D5D5D5" BorderThickness="1" CornerRadius="4">
             <local:BarsView x:Name="BarsView"/>
         </Border>
 
+        <!-- Текущий массив -->
         <StackPanel Grid.Row="2">
             <TextBlock Text="Текущий массив:" FontWeight="SemiBold"/>
             <TextBlock x:Name="ArrayText" FontSize="13" Foreground="#455A64"
                        TextWrapping="Wrap" Margin="0,2,0,0"/>
         </StackPanel>
 
+        <!-- Блоки управления -->
         <Grid Grid.Row="3" Margin="0,10,0,10" ColumnDefinitions="*,*">
+            
+            <!-- Задание массива -->
             <Border Grid.Column="0" Background="#F5F5F5" CornerRadius="4"
-                    BorderBrush="#E0E0E0" BorderThickness="1" Padding="10,8">
-                <StackPanel Spacing="9">
-                    <TextBlock Text="Задание массива" FontWeight="Bold"/>
-                    <DockPanel>
-                        <TextBlock Text="Вручную:" VerticalAlignment="Center"/>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
-                            <Button x:Name="FileButton" Content="Из файла…" Click="File_Click"/>
-                            <Button x:Name="ApplyButton" Content="Применить" Click="Apply_Click"/>
-                        </StackPanel>
-                        <local:NumberTextBox x:Name="ManualBox"
-                                             PlaceholderText="числа через пробел"
-                                             Margin="8,0"/>
-                    </DockPanel>
-                    <DockPanel>
-                        <TextBlock Text="Случайно:" VerticalAlignment="Center"/>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="5"
-                                    VerticalAlignment="Center">
-                            <TextBlock Text="от" VerticalAlignment="Center"/>
-                            <local:NumberTextBox x:Name="MinBox" Width="70"/>
-                            <TextBlock Text="до" VerticalAlignment="Center"/>
-                            <local:NumberTextBox x:Name="MaxBox" Width="70"/>
-                            <Button x:Name="GenButton" Content="Сгенерировать" Click="Generate_Click"
-                                    Margin="6,0,0,0"/>
-                        </StackPanel>
-                        <TextBlock Text="Диапазон:" Margin="8,0"/>
-                    </DockPanel>
-                    <DockPanel>
-                        <TextBlock Text="Количество (2..30):" VerticalAlignment="Center"/>
-                        <NumericUpDown x:Name="SizeBox" DockPanel.Dock="Right" Width="110"
+                    BorderBrush="#E0E0E0" BorderThickness="1" Padding="12,10">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Задание массива" FontWeight="Bold" Margin="0,0,0,4"/>
+                    
+                    <!-- Ввод вручную -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                        <TextBlock Text="Вручную:" VerticalAlignment="Center" Width="80"/>
+                        <local:NumberTextBox x:Name="ManualBox" Width="200"
+                                             PlaceholderText="числа через пробел"/>
+                        <Button x:Name="FileButton" Content="Из файла…" Click="File_Click" Margin="8,0,0,0"/>
+                        <Button x:Name="ApplyButton" Content="Применить" Click="Apply_Click" Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Генерация случайных чисел (ИСПРАВЛЕНО: StackPanel вместо Grid для гарантии видимости) -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                        <TextBlock Text="Случайно:" VerticalAlignment="Center" Width="80"/>
+                        <TextBlock Text="от" VerticalAlignment="Center"/>
+                        <local:NumberTextBox x:Name="MinBox" Width="70" Text="1" PlaceholderText="мин"/>
+                        <TextBlock Text="до" VerticalAlignment="Center"/>
+                        <local:NumberTextBox x:Name="MaxBox" Width="70" Text="100" PlaceholderText="макс"/>
+                        <Button x:Name="GenButton" Content="Сгенерировать" 
+                                Click="Generate_Click" Margin="12,0,0,0" MinWidth="130"/>
+                    </StackPanel>
+
+                    <!-- Количество элементов -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                        <TextBlock Text="Количество (2..30):" VerticalAlignment="Center" Width="130"/>
+                        <NumericUpDown x:Name="SizeBox" Width="110"
                                        Minimum="2" Maximum="30" Increment="1"
-                                       FormatString="0" Value="10"
-                                       VerticalAlignment="Center"/>
-                    </DockPanel>
+                                       FormatString="0" Value="10"/>
+                    </StackPanel>
                 </StackPanel>
             </Border>
 
+            <!-- Управление анимацией -->
             <Border Grid.Column="1" Margin="10,0,0,0" Background="#F5F5F5" CornerRadius="4"
-                    BorderBrush="#E0E0E0" BorderThickness="1" Padding="10,8">
+                    BorderBrush="#E0E0E0" BorderThickness="1" Padding="12,10">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="Управление анимацией" FontWeight="Bold"/>
+                    <TextBlock Text="Управление анимацией" FontWeight="Bold" Margin="0,0,0,4"/>
                     <DockPanel>
-                        <TextBlock Text="Скорость:" VerticalAlignment="Center"/>
+                        <TextBlock Text="Скорость:" VerticalAlignment="Center" Width="60" Padding="1"/>
                         <Slider x:Name="SpeedSlider" Minimum="0" Maximum="100" Value="60"
                                 VerticalAlignment="Center"/>
                     </DockPanel>
@@ -95,6 +108,7 @@
             </Border>
         </Grid>
 
+        <!-- Лог алгоритма -->
         <Grid Grid.Row="4" RowDefinitions="Auto,*">
             <TextBlock Text="Лог алгоритма:" FontWeight="Bold" Margin="0,0,0,4"/>
             <ListBox x:Name="LogList" Grid.Row="1" FontSize="12"/>

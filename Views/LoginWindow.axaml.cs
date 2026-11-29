@@ -32,14 +32,6 @@ public sealed partial class LoginWindow : Window
             PassBox.Text = string.Empty;
             return;
         }
-        if (UserRepository.Verify(login, password))
-        {
-            if (UserRepository.IsAdmin(login))
-        {
-        var adminWindow = new AdminWindow();
-        adminWindow.ShowDialog(this);
-        }
-}
 
         LoggedIn?.Invoke(login);
     }
@@ -57,7 +49,7 @@ public sealed partial class LoginWindow : Window
 
         if (login.Length < 3)
         {
-            ErrorText.Text = "Логин должен быть не короче 3 символов.";
+            ErrorText.Text = "Логин должен быть не короче трех символов.";
             return;
         }
 
@@ -69,7 +61,7 @@ public sealed partial class LoginWindow : Window
 
         if (UserRepository.LoginExists(login))
         {
-            ErrorText.Text = "Такой пользователь уже существует. Войдите или выберите другой логин.";
+            ErrorText.Text = "Такой пользователь уже существует. Войдите или введите другой логин.";
             return;
         }
 

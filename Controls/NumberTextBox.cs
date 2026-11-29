@@ -12,6 +12,11 @@ namespace heapsort;
 /// </summary>
 public sealed class NumberTextBox : TextBox
 {
+    // ГЛАВНОЕ ИСПРАВЛЕНИЕ: заставляем Avalonia применять к этому контролу
+    // тему и шаблон встроенного TextBox (иначе StyleKey = typeof(NumberTextBox),
+    // шаблона для него нет, и контрол не отображается вообще).
+    protected override Type StyleKeyOverride => typeof(TextBox);
+
     /// <summary>Возникает, когда запрещённые символы были заблокированы.</summary>
     public event EventHandler? InvalidInput;
 

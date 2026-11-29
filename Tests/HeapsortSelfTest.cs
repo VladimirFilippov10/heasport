@@ -5,9 +5,7 @@ using System.Linq;
 namespace heapsort;
 
 /// <summary>
-/// Независимый тест алгоритма (без интерфейса).
 /// Запуск: dotnet run --project heapsort -- --selftest
-/// Воспроизводит шаги алгоритма и проверяет, что итоговый массив отсортирован.
 /// </summary>
 public static class HeapsortSelfTest
 {
@@ -83,7 +81,6 @@ public static class HeapsortSelfTest
 
             if (!okPassword || wrongPassword || duplicateBlocked || plaintextLeaked) errors++;
 
-            // 2) История: запись + выборки через LINQ.
             HistoryRepository.Add(new SortRecord
             {
                 Timestamp = DateTime.Now,
@@ -110,12 +107,11 @@ public static class HeapsortSelfTest
             if (HistoryRepository.GetByUser("no_such_user_" + Guid.NewGuid().ToString("N")).Count != 0) errors++;
 
             Console.WriteLine(errors == 0
-                ? "RepositoriesTest: регистрация/пароли/история/LINQ — УСПЕХ"
+                ? "RepositoriesTest: регистрация/пароли/история/"
                 : $"RepositoriesTest: найдено ошибок {errors}");
         }
         finally
         {
-            // Полная очистка тестовых данных.
             UserRepository.Delete(testUser);
             HistoryRepository.RemoveByUser(testUser);
         }
