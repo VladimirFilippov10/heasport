@@ -3,7 +3,7 @@
         xmlns:local="using:heapsort"
         x:Class="heapsort.MainWindow"
         Title="Визуализация пирамидальной сортировки"
-        Width="1020" Height="800" MinWidth="860" MinHeight="660"
+        Width="1100" Height="800" MinWidth="1100" MinHeight="660"
         WindowStartupLocation="CenterScreen"
         RequestedThemeVariant="Light">
 
@@ -89,7 +89,7 @@
                 <StackPanel Spacing="12">
                     <TextBlock Text="Управление анимацией" FontWeight="Bold" Margin="0,0,0,4"/>
                     <DockPanel>
-                        <TextBlock Text="Скорость:" VerticalAlignment="Center" Width="60" Padding="1"/>
+                        <TextBlock Text="Скорость:" VerticalAlignment="Center" Width="80" Padding="1"/>
                         <Slider x:Name="SpeedSlider" Minimum="0" Maximum="100" Value="60"
                                 VerticalAlignment="Center"/>
                     </DockPanel>
