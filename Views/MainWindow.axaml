@@ -62,7 +62,7 @@
                         <Button x:Name="ApplyButton" Content="Применить" Click="Apply_Click" Margin="8,0,0,0"/>
                     </StackPanel>
 
-                    <!-- Генерация случайных чисел (ИСПРАВЛЕНО: StackPanel вместо Grid для гарантии видимости) -->
+                    <!-- Генерация случайных чисел -->
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
                         <TextBlock Text="Случайно:" VerticalAlignment="Center" Width="80"/>
                         <TextBlock Text="от" VerticalAlignment="Center"/>
@@ -75,9 +75,9 @@
 
                     <!-- Количество элементов -->
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-                        <TextBlock Text="Количество (2..30):" VerticalAlignment="Center" Width="130"/>
+                        <TextBlock Text="Количество (2..500):" VerticalAlignment="Center" Width="130"/>
                         <NumericUpDown x:Name="SizeBox" Width="110"
-                                       Minimum="2" Maximum="30" Increment="1"
+                                       Minimum="2" Maximum="500" Increment="1"
                                        FormatString="0" Value="10"/>
                     </StackPanel>
                 </StackPanel>
@@ -88,6 +88,16 @@
                     BorderBrush="#E0E0E0" BorderThickness="1" Padding="12,10">
                 <StackPanel Spacing="12">
                     <TextBlock Text="Управление анимацией" FontWeight="Bold" Margin="0,0,0,4"/>
+                    
+                    <!-- Направление сортировки -->
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="Направление:" VerticalAlignment="Center" Width="100"/>
+                        <RadioButton x:Name="AscRadio" Content="По возрастанию" 
+                                     GroupName="sortOrder" IsChecked="True"/>
+                        <RadioButton x:Name="DescRadio" Content="По убыванию" 
+                                     GroupName="sortOrder"/>
+                    </StackPanel>
+                    
                     <DockPanel>
                         <TextBlock Text="Скорость:" VerticalAlignment="Center" Width="80" Padding="1"/>
                         <Slider x:Name="SpeedSlider" Minimum="0" Maximum="100" Value="60"

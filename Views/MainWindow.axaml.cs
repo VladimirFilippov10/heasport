@@ -14,9 +14,10 @@ using Avalonia.Threading;
 
 namespace heapsort;
 
-// Главное окно: визуализация пирамидальной сортировки
 public partial class MainWindow : Window
 {
+    private const int MaxArraySize = 500;
+
     private readonly string _user;
     private readonly ObservableCollection<string> _log = new();
     private readonly DispatcherTimer _timer = new();
@@ -34,20 +35,16 @@ public partial class MainWindow : Window
     private readonly HashSet<int> _swap = new();
     private readonly HashSet<int> _sorted = new();
 
-    // ОБЯЗАТЕЛЬНЫЙ конструктор без параметров — устраняет AVLN3001.
-    // Используется загрузчиком XAML; логика пользователя — во втором конструкторе.
     public MainWindow()
     {
         InitializeComponent();
     }
 
-    // Конструктор окна
     public MainWindow(string user) : this()
     {
         _user = user;
         UserLabel.Text = $"Пользователь: {_user}";
 
-        // Проверка роли и показ кнопки админ-панели
         bool isAdmin = UserRepository.IsAdmin(_user);
         if (isAdmin)
         {
@@ -64,11 +61,9 @@ public partial class MainWindow : Window
 
         LogList.ItemsSource = _log;
 
-        // Диапазон генерации по умолчанию
         if (string.IsNullOrWhiteSpace(MinBox.Text)) MinBox.Text = "1";
         if (string.IsNullOrWhiteSpace(MaxBox.Text)) MaxBox.Text = "100";
 
-        // Обработчики ввода
         ManualBox.InvalidInput += (_, _) =>
             DialogHelper.Show(this, "Защита ввода",
                 "В это поле можно вводить только цифры, пробелы, знак минуса " +
@@ -79,6 +74,9 @@ public partial class MainWindow : Window
         MaxBox.TextChanged += (_, _) => UpdateGenButton();
         SizeBox.ValueChanged += (_, _) => OnSizeChanged();
 
+        // Исправление: мгновенное обновление скорости при движении ползунка
+        SpeedSlider.ValueChanged += (_, _) => OnSpeedChanged();
+
         _timer.Tick += OnTick;
         Closed += (_, _) => _closed = true;
 
@@ -86,12 +84,10 @@ public partial class MainWindow : Window
         UpdateGenButton();
     }
 
-    // Показ предупреждения о недопустимом вводе
     private void ShowInputWarning() =>
         DialogHelper.Show(this, "Защита ввода",
             "Допустимы только цифры, пробел, минус и десятичный разделитель.");
 
-    // Установка массива
     private void SetArray(double[] values)
     {
         _array = (double[])values.Clone();
@@ -104,21 +100,17 @@ public partial class MainWindow : Window
             _sorted.Clear();
             RefreshBars();
         }
-
         ArrayText.Text = "[" + string.Join(", ", _array.Select(v => v.ToString("0.##"))) + "]";
         ManualBox.Text = string.Join(" ", _array.Select(v => v.ToString("0.##")));
-
         if (!_updatingSize)
         {
             _updatingSize = true;
             SizeBox.Value = _array.Length;
             _updatingSize = false;
         }
-
         AddLog($"Задан массив из {_array.Length} элементов: [{string.Join("; ", _array.Select(v => v.ToString("0.##")))}]");
     }
 
-    // Генерация случайного массива
     private double[] MakeRandomArray(int n, bool force = false)
     {
         double min = TryParse(MinBox.Text) ?? (force ? 1 : double.NaN);
@@ -128,7 +120,6 @@ public partial class MainWindow : Window
             min = 1;
             max = 100;
         }
-
         var rnd = new Random();
         var arr = new double[n];
         for (int i = 0; i < n; i++)
@@ -136,7 +127,6 @@ public partial class MainWindow : Window
         return arr;
     }
 
-    // Разбор строки в число
     private static double? TryParse(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
@@ -146,13 +136,11 @@ public partial class MainWindow : Window
             : null;
     }
 
-    // Разбор строки в массив чисел
-    private static double[]? ParseNumbers(string? text)
+    private double[]? ParseNumbers(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
         var tokens = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        if (tokens.Length < 2 || tokens.Length > 30) return null;
-
+        if (tokens.Length < 2 || tokens.Length > MaxArraySize) return null;
         var numbers = new List<double>(tokens.Length);
         foreach (var token in tokens)
         {
@@ -163,23 +151,30 @@ public partial class MainWindow : Window
         return numbers.ToArray();
     }
 
-    // Изменение количества элементов
     private void OnSizeChanged()
     {
         if (_updatingSize || _active) return;
         int n = (int)(SizeBox.Value ?? 10);
-        if (n < 2 || n > 30) return;
+        if (n < 2 || n > MaxArraySize) return;
         SetArray(MakeRandomArray(n));
     }
 
-    // Обновление состояния кнопки генерации
+    // Исправление: мгновенный пересчёт интервала таймера при изменении скорости
+    private void OnSpeedChanged()
+    {
+        if (_active && !_paused)
+        {
+            _timer.Interval = TimeSpan.FromMilliseconds(DelayForSpeed());
+            StatusText.Text = $"Идёт сортировка… (скорость: {(int)SpeedSlider.Value})";
+        }
+    }
+
     private void UpdateGenButton()
     {
         double? min = TryParse(MinBox.Text);
         double? max = TryParse(MaxBox.Text);
         bool valid = min.HasValue && max.HasValue && min.Value < max.Value;
         GenButton.IsEnabled = valid;
-
         if (!valid)
         {
             if (!min.HasValue)
@@ -196,21 +191,19 @@ public partial class MainWindow : Window
         }
     }
 
-    // Применение массива из ручного ввода
     private void Apply_Click(object? sender, RoutedEventArgs e)
     {
         var numbers = ParseNumbers(ManualBox.Text);
         if (numbers is null)
         {
             DialogHelper.Show(this, "Ошибка ввода",
-                "Введите от 2 до 30 чисел через пробел. Разрешены только числа, " +
+                $"Введите от 2 до {MaxArraySize} чисел через пробел. Разрешены только числа, " +
                 "пробелы, минус и десятичный разделитель.", isError: true);
             return;
         }
         SetArray(numbers);
     }
 
-    // Генерация массива по кнопке
     private void Generate_Click(object? sender, RoutedEventArgs e)
     {
         double? min = TryParse(MinBox.Text);
@@ -222,19 +215,16 @@ public partial class MainWindow : Window
                 isError: true);
             return;
         }
-
         int n = (int)(SizeBox.Value ?? 10);
-        if (n < 2 || n > 30)
+        if (n < 2 || n > MaxArraySize)
         {
             DialogHelper.Show(this, "Некорректное количество",
-                "Количество элементов должно быть от 2 до 30.", isError: true);
+                $"Количество элементов должно быть от 2 до {MaxArraySize}.", isError: true);
             return;
         }
-
         SetArray(MakeRandomArray(n));
     }
 
-    // Загрузка массива из файла
     private async void File_Click(object? sender, RoutedEventArgs e)
     {
         var options = new FilePickerOpenOptions
@@ -247,25 +237,19 @@ public partial class MainWindow : Window
                 new FilePickerFileType("Все файлы") { Patterns = new[] { "*" } }
             }
         };
-
         try
         {
             if (Directory.Exists(SavePaths.ExamplesDir))
                 options.SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(SavePaths.ExamplesDir);
         }
-        catch
-        {
-            // Игнорируем ошибки пути по умолчанию
-        }
+        catch { }
 
         var files = await StorageProvider.OpenFilePickerAsync(options);
         if (files.Count == 0) return;
-
         var path = files[0].TryGetLocalPath();
         if (string.IsNullOrEmpty(path))
         {
-            DialogHelper.Show(this, "Ошибка",
-                "Не удалось получить путь к выбранному файлу.", isError: true);
+            DialogHelper.Show(this, "Ошибка", "Не удалось получить путь к выбранному файлу.", isError: true);
             return;
         }
         if (!File.Exists(path))
@@ -273,24 +257,18 @@ public partial class MainWindow : Window
             DialogHelper.Show(this, "Ошибка", $"Файл не существует: {path}", isError: true);
             return;
         }
-
         string content;
-        try
-        {
-            content = File.ReadAllText(path);
-        }
+        try { content = File.ReadAllText(path); }
         catch (Exception ex)
         {
             DialogHelper.Show(this, "Ошибка", $"Не удалось прочитать файл: {ex.Message}", isError: true);
             return;
         }
-
         if (string.IsNullOrWhiteSpace(content))
         {
             DialogHelper.Show(this, "Ошибка", "Файл пуст — в нём нет ни одного числа.", isError: true);
             return;
         }
-
         var tokens = content.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         var numbers = new List<double>(tokens.Length);
         foreach (var token in tokens)
@@ -299,53 +277,49 @@ public partial class MainWindow : Window
             if (value is null)
             {
                 DialogHelper.Show(this, "Ошибка формата файла",
-                    $"В файле найдены некорректные данные: «{token}». " +
-                    "Файл должен содержать только числа, разделённые пробелами или переводами строк.",
+                    $"В файле найдены некорректные данные: «{token}».",
                     isError: true);
                 return;
             }
             numbers.Add(value.Value);
         }
-
-        if (numbers.Count < 2 || numbers.Count > 30)
+        if (numbers.Count < 2 || numbers.Count > MaxArraySize)
         {
             DialogHelper.Show(this, "Ошибка",
-                $"В файле {numbers.Count} чисел, а нужно от 2 до 30.", isError: true);
+                $"В файле {numbers.Count} чисел, а нужно от 2 до {MaxArraySize}.", isError: true);
             return;
         }
-
         SetArray(numbers.ToArray());
         AddLog($"Загружен файл: {path}");
     }
 
-    // Открытие окна истории
     private void History_Click(object? sender, RoutedEventArgs e) =>
         _ = new HistoryWindow(_user).ShowDialog(this);
 
-    // Открытие админ-панели
     private void AdminPanel_Click(object? sender, RoutedEventArgs e)
     {
         var adminWindow = new AdminWindow(_user);
         adminWindow.ShowDialog(this);
     }
 
-    // Запуск сортировки
     private async void Start_Click(object? sender, RoutedEventArgs e)
     {
         if (_active) return;
-        if (_array.Length < 2 || _array.Length > 30)
+        if (_array.Length < 2 || _array.Length > MaxArraySize)
         {
             DialogHelper.Show(this, "Ошибка",
-                "Нельзя сортировать: задайте массив из 2..30 элементов.", isError: true);
+                $"Нельзя сортировать: задайте массив из 2..{MaxArraySize} элементов.", isError: true);
             return;
         }
-
         SetInputsEnabled(false);
         StatusText.Text = "Подготовка шагов алгоритма…";
 
+        // Определяем направление сортировки
+        bool ascending = AscRadio.IsChecked == true;
+
         try
         {
-            var steps = await Task.Run(() => HeapsortAlgorithm.StepsFor(_array));
+            var steps = await Task.Run(() => HeapsortAlgorithm.StepsFor(_array, ascending));
             if (_closed) return;
             _steps = steps;
             _stepIndex = 0;
@@ -359,13 +333,11 @@ public partial class MainWindow : Window
             SetInputsEnabled(true);
             return;
         }
-
         _log.Clear();
         _compare.Clear();
         _swap.Clear();
         _sorted.Clear();
         RefreshBars();
-
         _active = true;
         _paused = false;
         StartBtn.IsEnabled = false;
@@ -375,30 +347,21 @@ public partial class MainWindow : Window
         _timer.Interval = TimeSpan.FromMilliseconds(DelayForSpeed());
         _stopwatch.Restart();
         _timer.Start();
-        StatusText.Text = "Идёт сортировка… (скорость: " + ((int)SpeedSlider.Value) + ")";
+        string direction = ascending ? "возрастанию" : "убыванию";
+        StatusText.Text = $"Идёт сортировка по {direction}… (скорость: {(int)SpeedSlider.Value})";
     }
 
-    // Задержка между шагами в зависимости от скорости
     private double DelayForSpeed()
     {
         int speed = (int)SpeedSlider.Value;
         return Math.Max(10, 1000 - speed * 10);
     }
 
-    // Один шаг анимации
     private void OnTick(object? sender, EventArgs e)
     {
         if (!_active) return;
-        if (_closed)
-        {
-            _timer.Stop();
-            return;
-        }
-        if (_stepIndex >= _steps.Count)
-        {
-            FinishPlayback();
-            return;
-        }
+        if (_closed) { _timer.Stop(); return; }
+        if (_stepIndex >= _steps.Count) { FinishPlayback(); return; }
 
         var step = _steps[_stepIndex++];
         switch (step.Type)
@@ -408,7 +371,6 @@ public partial class MainWindow : Window
                 _swap.Clear();
                 foreach (var index in step.Indices) _compare.Add(index);
                 break;
-
             case HeapsortStepType.Swap:
             {
                 var indices = step.Indices;
@@ -423,22 +385,18 @@ public partial class MainWindow : Window
                 }
                 break;
             }
-
             case HeapsortStepType.Finish:
                 foreach (var index in step.Indices) _sorted.Add(index);
                 break;
-
             case HeapsortStepType.Done:
                 FinishPlayback();
                 return;
         }
-
         if (!string.IsNullOrEmpty(step.Message)) AddLog(step.Message);
         RefreshBars();
         if (_stepIndex >= _steps.Count) FinishPlayback();
     }
 
-    // Завершение сортировки
     private void FinishPlayback()
     {
         if (!_active) return;
@@ -446,7 +404,6 @@ public partial class MainWindow : Window
         _timer.Stop();
         _paused = false;
         _stopwatch.Stop();
-
         var record = new SortRecord
         {
             Timestamp = DateTime.Now,
@@ -457,20 +414,17 @@ public partial class MainWindow : Window
             DurationMs = _stopwatch.ElapsedMilliseconds
         };
         HistoryRepository.Add(record);
-
         double seconds = record.DurationMs / 1000.0;
         StatusText.Text = $"Сортировка завершена за {seconds:0.###} с. Запись добавлена в историю.";
         ResetButtons();
         SetInputsEnabled(true);
         RefreshBars();
         AddLog("Сортировка завершена — запись сохранена в историю.");
-
         DialogHelper.Show(this, "Сортировка завершена",
             $"Массив отсортирован за {seconds:0.###} с. " +
             "Запись добавлена в историю (см. кнопку «История сортировок»).");
     }
 
-    // Пауза и продолжение
     private void Pause_Click(object? sender, RoutedEventArgs e)
     {
         if (!_active) return;
@@ -490,7 +444,6 @@ public partial class MainWindow : Window
         }
     }
 
-    // Остановка сортировки
     private void Stop_Click(object? sender, RoutedEventArgs e)
     {
         if (!_active) return;
@@ -508,7 +461,6 @@ public partial class MainWindow : Window
         AddLog("Сортировка остановлена пользователем.");
     }
 
-    // Возврат кнопок в исходное состояние
     private void ResetButtons()
     {
         StartBtn.IsEnabled = true;
@@ -517,7 +469,6 @@ public partial class MainWindow : Window
         PauseBtn.Content = "Пауза";
     }
 
-    // Блокировка/разблокировка полей ввода
     private void SetInputsEnabled(bool enabled)
     {
         ManualBox.IsEnabled = enabled;
@@ -530,17 +481,14 @@ public partial class MainWindow : Window
         FileButton.IsEnabled = enabled;
     }
 
-    // Обновление визуализации
     private void RefreshBars()
     {
-        // Клонируем массив, чтобы AffectsRender срабатывал при каждом шаге
         BarsView.Values = (double[])_display.Clone();
         BarsView.Compare = _compare.ToArray();
         BarsView.Swap = _swap.ToArray();
         BarsView.Sorted = _sorted.ToArray();
     }
 
-    // Добавление записи в лог
     private void AddLog(string message)
     {
         _log.Add(message);
@@ -550,9 +498,6 @@ public partial class MainWindow : Window
             if (_log.Count > 0 && LogList.IsArrangeValid)
                 LogList.ScrollIntoView(_log[^1]);
         }
-        catch
-        {
-            // Окно ещё не показано — прокрутку выполним при следующем шаге
-        }
+        catch { }
     }
 }

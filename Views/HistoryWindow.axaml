@@ -19,8 +19,8 @@
                        FontSize="12" Foreground="#555" Margin="24,0,0,0"/>
             <Button x:Name="ResetBtn" Grid.Column="3" Content="Сбросить фильтры" 
                     Click="Reset_Click" Margin="0,0,8,0"/>
-            <Button x:Name="RefreshBtn" Grid.Column="4" Content="Обновить"
-                    Click="Refresh_Click"/>
+            <Button x:Name="ExportBtn" Grid.Column="4" Content="Выгрузить в Excel"
+                    Click="Export_Click"/>
         </Grid>
 
         <!-- Панель поиска -->
@@ -28,15 +28,13 @@
                 BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="10,8">
             <WrapPanel Orientation="Horizontal">
                 
-                <!-- Поиск по дате -->
                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,16,0">
                     <TextBlock Text="Дата от:" VerticalAlignment="Center"/>
-                    <DatePicker x:Name="DateFromPicker" Width="140" DayVisible="True" MonthVisible="True" YearVisible="True"/>
+                    <DatePicker x:Name="DateFromPicker" Width="140"/>
                     <TextBlock Text="до:" VerticalAlignment="Center" Margin="6,0,0,0"/>
-                    <DatePicker x:Name="DateToPicker" Width="140" DayVisible="True" MonthVisible="True" YearVisible="True"/>
+                    <DatePicker x:Name="DateToPicker" Width="140"/>
                 </StackPanel>
 
-                <!-- Поиск по времени (NumberTextBox) -->
                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,16,0">
                     <TextBlock Text="Время (сек) от:" VerticalAlignment="Center"/>
                     <local:NumberTextBox x:Name="TimeFromBox" Width="70" PlaceholderText="0" 
@@ -46,7 +44,6 @@
                                          VerticalContentAlignment="Center" TextChanged="TimeBox_TextChanged"/>
                 </StackPanel>
 
-                <!-- Поиск по пользователю -->
                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                     <TextBlock Text="Пользователь:" VerticalAlignment="Center"/>
                     <TextBox x:Name="UserSearchBox" Width="140" PlaceholderText="Введите логин" 
