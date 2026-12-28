@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="HeapsortAlgorithm" id="algo">
+    <mxGraphModel dx="757" dy="433" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="2200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="StepsFor(source)" vertex="1">
+          <mxGeometry height="40" width="200" x="510" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" value="a = source.ToArray()&#xa;n = a.Length" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="checkN" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="n &lt; 2 || n &gt; 30" vertex="1">
+          <mxGeometry height="90" width="180" x="520" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="err" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;size=0.15;" value="Log(&quot;Ошибка размера&quot;)&#xa;Done(&quot;Не выполнялась&quot;)&#xa;return steps" vertex="1">
+          <mxGeometry height="70" width="240" x="170" y="220" as="geometry" />
+        </mxCell>
+
+        <!-- Цикл 1: построение кучи -->
+        <mxCell id="loop1Start" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;" value="build = n/2 - 1;&#xa;build &gt;= 0" vertex="1">
+          <mxGeometry height="60" width="260" x="480" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="logBuild" parent="1" value="Log(&quot;Просейка узла&quot;)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="sift1" parent="1" style="shape=process;whiteSpace=wrap;html=1;" value="SiftDown(build, heapSize)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="loop1End" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;rotation=-180;" value="" vertex="1">
+          <mxGeometry height="60" width="260" x="480" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=2;" value="build--" vertex="1">
+          <mxGeometry height="60" width="260" x="480" y="640" as="geometry" />
+        </mxCell>
+
+        <mxCell id="logHeap" parent="1" value="Log(&quot;Куча построена&quot;)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="740" as="geometry" />
+        </mxCell>
+
+        <!-- Цикл 2: извлечение максимума -->
+        <mxCell id="loop2Start" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;" value="end = n - 1;&#xa;end &gt; 0" vertex="1">
+          <mxGeometry height="60" width="260" x="480" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="swap" parent="1" style="shape=process;whiteSpace=wrap;html=1;" value="Swap(0, end)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="fin1" parent="1" value="Finish(end)&#xa;heapSize = end" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="logRestore" parent="1" value="Log(&quot;Восстановление кучи&quot;)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="sift2" parent="1" style="shape=process;whiteSpace=wrap;html=1;" value="SiftDown(0, heapSize)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="loop2End" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;rotation=-180;" value="" vertex="1">
+          <mxGeometry height="60" width="260" x="480" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="label2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=2;" value="end--" vertex="1">
+          <mxGeometry height="60" width="260" x="480" y="1290" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fin0" parent="1" style="shape=process;whiteSpace=wrap;html=1;" value="Finish(0)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="1390" as="geometry" />
+        </mxCell>
+        <mxCell id="logDone" parent="1" value="Log(&quot;Сортировка завершена&quot;)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="addDone" parent="1" value="steps.Add(Done)" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="return steps" vertex="1">
+          <mxGeometry height="40" width="200" x="510" y="1660" as="geometry" />
+        </mxCell>
+
+        <!-- Рёбра -->
+        <mxCell id="e1" edge="1" parent="1" source="start" target="init" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="init" target="checkN" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="checkN" target="err" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" value="-">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="checkN" target="loop1Start" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="+">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="err" target="end" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="1640" />
+              <mxPoint x="610" y="1640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="loop1Start" target="logBuild" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="logBuild" target="sift1" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="600" as="sourcePoint" />
+            <mxPoint x="610" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="670" as="sourcePoint" />
+            <mxPoint x="610" y="360" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="820" y="670" />
+              <mxPoint x="820" y="340" />
+              <mxPoint x="610" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="700" as="sourcePoint" />
+            <mxPoint x="610" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="logHeap" target="loop2Start" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="loop2Start" target="swap" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="swap" target="fin1" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="fin1" target="logRestore" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="logRestore" target="sift2" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="1250" as="sourcePoint" />
+            <mxPoint x="610" y="1290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="1320" as="sourcePoint" />
+            <mxPoint x="610" y="830" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="820" y="1320" />
+              <mxPoint x="820" y="810" />
+              <mxPoint x="610" y="810" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="1350" as="sourcePoint" />
+            <mxPoint x="610" y="1390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="fin0" target="logDone" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="logDone" target="addDone" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="addDone" target="end" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

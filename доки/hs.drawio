@@ -1,0 +1,291 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="HeapsortAlgorithm" id="heapsort">
+    <mxGraphModel dx="647" dy="369" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="2400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="StepsFor(source)" vertex="1">
+          <mxGeometry height="30" width="200" x="200" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" style="whiteSpace=wrap;html=1;" value="a = source.ToArray()&lt;br&gt;steps = new List()&lt;br&gt;n = a.Length" vertex="1">
+          <mxGeometry height="50" width="220" x="190" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="checkN" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="n &lt; 2 || n &gt; 500" vertex="1">
+          <mxGeometry height="80" width="180" x="210" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="err" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;size=0.15;" value="Нужен массив от 2 до 500&lt;br&gt;Сортировка не выполнялась" vertex="1">
+          <mxGeometry height="40" width="190" x="60" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="loop1Start" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;rotation=0;" value="build = n/2 - 1;&lt;br&gt;build &gt;= 0" vertex="1">
+          <mxGeometry height="40" width="220" x="310" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="logBuild" parent="1" style="whiteSpace=wrap;html=1;" value="Log(&quot;Просейка узла...&quot;)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="sift1" parent="1" style="whiteSpace=wrap;html=1;" value="SiftDown(build, heapSize)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="loop1End" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;rotation=180;" value="" vertex="1">
+          <mxGeometry height="40" width="220" x="310" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="logHeap" parent="1" style="whiteSpace=wrap;html=1;" value="Log(&quot;Куча построена&quot;)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="loop2Start" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;rotation=0;" value="end = n - 1;&lt;br&gt;end &gt; 0" vertex="1">
+          <mxGeometry height="40" width="220" x="310" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="swap" parent="1" style="whiteSpace=wrap;html=1;" value="SwapValue(0, end, ...)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="fin1" parent="1" style="whiteSpace=wrap;html=1;" value="Finish(end, ...)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="setHeap" parent="1" style="whiteSpace=wrap;html=1;" value="heapSize = end" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="logRestore" parent="1" style="whiteSpace=wrap;html=1;" value="Log(&quot;Восстановление...&quot;)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="sift2" parent="1" style="whiteSpace=wrap;html=1;" value="SiftDown(0, heapSize)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="loop2End" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;rotation=180;" value="" vertex="1">
+          <mxGeometry height="40" width="220" x="310" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="fin0" parent="1" style="whiteSpace=wrap;html=1;" value="Finish(0, ...)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="logDone" parent="1" style="whiteSpace=wrap;html=1;" value="Log(&quot;Сортировка завершена&quot;)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="addDone" parent="1" style="whiteSpace=wrap;html=1;" value="steps.Add(Done)" vertex="1">
+          <mxGeometry height="30" width="220" x="310" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="return steps" vertex="1">
+          <mxGeometry height="30" width="200" x="320" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="init">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="init" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="checkN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="checkN" style="endArrow=block;html=1;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="err" value="+">
+          <mxGeometry relative="1" x="-0.0014" as="geometry">
+            <Array as="points">
+              <mxPoint x="155" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="checkN" style="endArrow=block;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="loop1Start" value="-">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="loop1Start" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="logBuild">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="logBuild" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sift1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="sift1" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="loop1End">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="loop1End" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=0;exitDx=0;exitDy=0;exitPerimeter=0;" target="logHeap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="logHeap" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="loop2Start">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="loop2Start" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="swap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="swap" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="fin1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="fin1" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="setHeap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="setHeap" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="logRestore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="logRestore" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sift2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="sift2" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="loop2End">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="loop2End" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=0;exitDx=0;exitDy=0;exitPerimeter=0;" target="fin0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="fin0" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="logDone">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="logDone" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="addDone">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="addDone" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="err" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="1140" />
+              <mxPoint x="240" y="1140" />
+              <mxPoint x="420" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="SiftDown(root, size)" vertex="1">
+          <mxGeometry height="30" width="200" x="1280" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="s_while" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;rotation=0;" value="while (true)" vertex="1">
+          <mxGeometry height="40" width="200" x="1280" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="s_child" parent="1" style="whiteSpace=wrap;html=1;" value="child = 2 * root + 1" vertex="1">
+          <mxGeometry height="30" width="220" x="1270" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="s_check_child" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="child &gt;= size" vertex="1">
+          <mxGeometry height="60" width="160" x="1300" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="s_return1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="return" vertex="1">
+          <mxGeometry height="30" width="120" x="1450" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="s_largest" parent="1" style="whiteSpace=wrap;html=1;" value="largest = child" vertex="1">
+          <mxGeometry height="30" width="220" x="1140" y="331" as="geometry" />
+        </mxCell>
+        <mxCell id="s_check_right" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="child + 1 &lt; size" vertex="1">
+          <mxGeometry height="60" width="160" x="1170" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="s_comp1" parent="1" style="whiteSpace=wrap;html=1;" value="Compare(child, child+1, ...)" vertex="1">
+          <mxGeometry height="30" width="200" x="1230" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="s_cond1" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="shouldSwap?" vertex="1">
+          <mxGeometry height="50" width="160" x="1250" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="s_action3" parent="1" style="whiteSpace=wrap;html=1;" value="largest = child + 1" vertex="1">
+          <mxGeometry height="30" width="160" x="1410" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="s_comp2" parent="1" style="whiteSpace=wrap;html=1;" value="Compare(largest, root, ...)" vertex="1">
+          <mxGeometry height="30" width="220" x="1320" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="s_cond2" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="shouldSwapRoot?" vertex="1">
+          <mxGeometry height="60" width="160" x="1350" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="s_swap" parent="1" style="whiteSpace=wrap;html=1;" value="SwapValue(root, largest, ...)" vertex="1">
+          <mxGeometry height="30" width="220" x="1210" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="3GfmxW66EVwxhuhJsmmF-1" edge="1" parent="1" source="s_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="3GfmxW66EVwxhuhJsmmF-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_update" parent="1" style="whiteSpace=wrap;html=1;" value="root = largest" vertex="1">
+          <mxGeometry height="30" width="220" x="1210" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="s_return2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="return" vertex="1">
+          <mxGeometry height="30" width="120" x="1410" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="se1" edge="1" parent="1" source="s_start" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="s_while">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2" edge="1" parent="1" source="s_while" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="s_child">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3" edge="1" parent="1" source="s_child" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="s_check_child">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se4" edge="1" parent="1" source="s_check_child" style="endArrow=block;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="s_return1" value="+">
+          <mxGeometry relative="1" x="-0.1556" as="geometry">
+            <Array as="points">
+              <mxPoint x="1510" y="276" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se5" edge="1" parent="1" source="s_check_child" style="endArrow=block;html=1;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;exitDx=0;exitDy=0;" target="s_largest" value="-">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="276" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se6" edge="1" parent="1" source="s_largest" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="s_check_right">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se7" edge="1" parent="1" source="s_check_right" style="endArrow=block;html=1;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="s_comp1" value="+">
+          <mxGeometry relative="1" x="-0.0448" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="423" />
+              <mxPoint x="1150" y="480" />
+              <mxPoint x="1330" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se8" edge="1" parent="1" source="s_check_right" style="endArrow=block;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s_comp2" value="-">
+          <mxGeometry relative="1" x="-0.2112" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="423" />
+              <mxPoint x="1590" y="423" />
+              <mxPoint x="1590" y="530" />
+              <mxPoint x="1590" y="650" />
+              <mxPoint x="1430" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se9" edge="1" parent="1" source="s_comp1" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="s_cond1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se10" edge="1" parent="1" source="s_cond1" style="endArrow=block;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="s_action3" value="+">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se12" edge="1" parent="1" source="s_cond1" style="endArrow=block;html=1;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="s_comp2" value="&lt;font style=&quot;font-size: 17px;&quot;&gt;-&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="585" />
+              <mxPoint x="1230" y="650" />
+              <mxPoint x="1430" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se_action3_comp2" edge="1" parent="1" source="s_action3" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;" target="s_comp2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="650" />
+              <mxPoint x="1430" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se13" edge="1" parent="1" source="s_comp2" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="s_cond2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se14" edge="1" parent="1" source="s_cond2" style="endArrow=block;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="s_return2" value="-">
+          <mxGeometry relative="1" x="-0.1071" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540" y="770" />
+              <mxPoint x="1540" y="930" />
+              <mxPoint x="1510" y="930" />
+              <mxPoint x="1470" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se15" edge="1" parent="1" source="s_cond2" style="endArrow=block;html=1;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=0;exitDx=0;exitDy=0;" target="s_swap" value="+">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1320" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se16" edge="1" parent="1" source="s_swap" style="endArrow=block;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="s_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3GfmxW66EVwxhuhJsmmF-3" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;rotation=-180;" value="" vertex="1">
+          <mxGeometry height="30" width="200" x="1220" y="930" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

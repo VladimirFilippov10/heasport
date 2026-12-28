@@ -75,9 +75,13 @@ public sealed partial class HistoryWindow : Window
             query = query.Where(r => r.Timestamp <= dateTo);
         }
         if (TryParseSeconds(TimeFromBox.Text, out double timeFrom))
+        {
             query = query.Where(r => (r.DurationMs / 1000.0) >= timeFrom);
+        }
         if (TryParseSeconds(TimeToBox.Text, out double timeTo))
+        {
             query = query.Where(r => (r.DurationMs / 1000.0) <= timeTo);
+        }
 
         return query.OrderByDescending(r => r.Timestamp).ToList();
     }
@@ -143,7 +147,6 @@ public sealed partial class HistoryWindow : Window
         ReloadAndShow();
     }
 
-    // Исправление: при вводе текста автоматически переключаемся на "Все записи"
     private void UserSearchBox_TextChanged(object? sender, TextChangedEventArgs e)
     {
         if (AllRadio == null || UserSearchBox == null) return;
@@ -160,7 +163,6 @@ public sealed partial class HistoryWindow : Window
         ReloadAndShow();
     }
 
-    // Исправление: при выборе "Только мои" блокируем поле поиска логина
     private void Filter_Changed(object? sender, RoutedEventArgs e)
     {
         if (UserSearchBox == null) return;
@@ -192,7 +194,7 @@ public sealed partial class HistoryWindow : Window
         ReloadAndShow();
     }
 
-    // Выгрузка в папку Документы в формате CSV
+    // ВЫГРУЗКА В EXCEL (HTML-таблица с расширением .xls)
     private void Export_Click(object? sender, RoutedEventArgs e)
     {
         var items = GetFilteredRecords();
@@ -214,33 +216,41 @@ public sealed partial class HistoryWindow : Window
             return;
         }
 
-        string fileName = $"history_{DateTime.Now:yyyyMMdd_HHmmss}.csv";
+        string fileName = $"history_{DateTime.Now:yyyyMMdd_HHmmss}.xls";
         string path = Path.Combine(exportDir, fileName);
 
         var sb = new StringBuilder();
+        sb.AppendLine("<html><head><meta charset=\"utf-8\"></head><body>");
+        sb.AppendLine("<table border=\"1\">");
+        sb.AppendLine("<tr><th>Логин</th><th>Дата</th><th>Исходный массив</th><th>Результат</th><th>Время (с)</th></tr>");
 
-        // Группируем по пользователю
         var groups = items
             .GroupBy(r => r.User ?? string.Empty)
-            .OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase)
-            .ToList();
+            .OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase);
 
         bool firstGroup = true;
         foreach (var group in groups)
         {
-            if (!firstGroup) sb.AppendLine(); // пустая строка между пользователями
+            if (!firstGroup) sb.AppendLine("<tr><td colspan=\"5\"></td></tr>");
             firstGroup = false;
 
             foreach (var record in group.OrderBy(r => r.Timestamp))
             {
-                // Формат: Логин;Дата;Исходный массив;Результат;Время
-                sb.AppendLine($"{record.User};{record.Timestamp:dd.MM.yyyy HH:mm:ss};{record.Source};{record.Result};{TimeSpan.FromMilliseconds(record.DurationMs).TotalSeconds:0.###}");
+                double seconds = record.DurationMs / 1000.0;
+                sb.AppendLine("<tr>");
+                sb.AppendLine($"<td>{EscapeHtml(record.User)}</td>");
+                sb.AppendLine($"<td>{record.Timestamp:dd.MM.yyyy HH:mm:ss}</td>");
+                sb.AppendLine($"<td>{EscapeHtml(record.Source)}</td>");
+                sb.AppendLine($"<td>{EscapeHtml(record.Result)}</td>");
+                sb.AppendLine($"<td>{seconds:0.###}</td>");
+                sb.AppendLine("</tr>");
             }
         }
 
+        sb.AppendLine("</table></body></html>");
+
         try
         {
-            // Записываем с BOM для корректного открытия в Excel
             File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
         }
         catch (Exception ex)
@@ -253,8 +263,7 @@ public sealed partial class HistoryWindow : Window
         DialogHelper.Show(this, "Экспорт выполнен",
             $"Выгружено записей: {items.Count}\n\nФайл сохранён:\n{path}\n\n" +
             "Файл откроется в Excel автоматически.");
-        
-        // Открываем файл в Excel
+
         try
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
@@ -263,10 +272,18 @@ public sealed partial class HistoryWindow : Window
                 UseShellExecute = true
             });
         }
-        catch
-        {
-            // Если не удалось открыть автоматически — пользователь откроет вручную
-        }
+        catch { }
+    }
+
+    private static string EscapeHtml(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return string.Empty;
+        return text
+            .Replace("&", "&amp;")
+            .Replace("<", "&lt;")
+            .Replace(">", "&gt;")
+            .Replace("\"", "&quot;")
+            .Replace("'", "&#39;");
     }
 
     private void Refresh_Click(object? sender, RoutedEventArgs e) => ReloadAndShow();

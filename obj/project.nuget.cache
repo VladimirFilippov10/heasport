@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "BTx4ko+dgYg=",
+  "dgSpecHash": "IC0PbWJpMv0=",
   "success": true,
   "projectFilePath": "/Users/a1111/Documents/курсач/heapsort/heapsort.csproj",
   "expectedPackageFiles": [
@@ -35,5 +35,15 @@
     "/Users/a1111/.nuget/packages/skiasharp.nativeassets.win32/3.119.4/skiasharp.nativeassets.win32.3.119.4.nupkg.sha512",
     "/Users/a1111/.nuget/packages/tmds.dbus.protocol/0.94.1/tmds.dbus.protocol.0.94.1.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Произошла ошибка при получении данных уязвимости пакета: Не удалось загрузить индекс службы для источника https://api.nuget.org/v3/index.json.",
+      "projectPath": "/Users/a1111/Documents/курсач/heapsort/heapsort.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/a1111/Documents/курсач/heapsort/heapsort.csproj",
+      "targetGraphs": []
+    }
+  ]
 }
